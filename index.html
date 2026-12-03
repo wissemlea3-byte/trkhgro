@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التقييم التفاعلية - التاريخ والجغرافيا (1 متوسط)</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Tajawal / Cairo العربي الأنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f4f8;
+        }
+        /* تأثيرات حركية سلسة */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 selection:bg-emerald-200">
+
+    <!-- الشريط العلوي للمنصة -->
+    <header class="bg-gradient-to-l from-emerald-800 via-teal-800 to-cyan-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm border border-white/20">
+                    <!-- أيقونة كتاب/بوصلة -->
+                    <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-wide">منصة التقييم الشامل (التاريخ والجغرافيا)</h1>
+                    <p class="text-xs text-emerald-100">السنة الأولى متوسط • اختبار تفاعلي شامل (30 سؤالاً)</p>
+                </div>
+            </div>
+            <div id="header-badge" class="hidden bg-white/15 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-white/20">
+                التلميذ: <span id="display-student-name" class="text-amber-300"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. شاشة البداية (إدخال اسم التلميذ واختيار نمط الاختبار) -->
+        <section id="welcome-screen" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-emerald-50 to-cyan-50 p-6 sm:p-8 border-b border-slate-200 text-center">
+                <span class="inline-block bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">تحضير اختبارات الفصل الأول</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">مرحباً بك في فضاء المراجعة والتقييم الذاتي</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    يتضمن هذا الاختبار <strong class="text-emerald-700">30 سؤالاً شاملاً</strong> مصمماً وفق منهجية اختبارات السنة الأولى متوسط (المصطلحات، السلم الزمني، التصنيف، صحيح أو خطأ، وحساب التوقيت)، مع تشخيص دقيق للعناوين التي تحتاج إلى مراجعة.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- بطاقات محاور الاختبار -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold mb-2">
+                            <span>🏛️</span>
+                            <h3>مادة التاريخ (15 سؤالاً)</h3>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc list-inside">
+                            <li>الآثار وأنواعها وخطوات دراستها</li>
+                            <li>وسائل قراءة الآثار وتأريخها</li>
+                            <li>كرونولوجيا عصور ما قبل التاريخ</li>
+                            <li>نمط معيشة الإنسان والمواقع الأثرية</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
+                        <div class="flex items-center gap-2 text-sky-800 font-bold mb-2">
+                            <span>🌍</span>
+                            <h3>مادة الجغرافيا (15 سؤالاً)</h3>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc list-inside">
+                            <li>الأرض في الفضاء والإحداثيات الجغرافية</li>
+                            <li>حركات الأرض وحساب التوقيت</li>
+                            <li>المظاهر التضاريسية الكبرى وارتفاعاتها</li>
+                            <li>المناطق الحرارية وتأقلم الإنسان مع البيئات</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- حقل الاسم -->
+                <div class="max-w-md mx-auto space-y-4 pt-2">
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">اكتب اسمك ولقبك لبدء الاختبار:</label>
+                        <input type="text" id="student-name" placeholder="مثال: أمين بن علي"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none transition text-slate-800 font-semibold">
+                        <p id="name-error" class="hidden text-rose-600 text-xs font-bold mt-1.5">⚠️ يرجى كتابة اسمك أولاً للمتابعة.</p>
+                    </div>
+
+                    <button onclick="startQuiz()"
+                        class="w-full bg-gradient-to-l from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 text-base sm:text-lg">
+                        <span>ابدأ الاختبار الآن (30 سؤالاً)</span>
+                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة الاختبار التفاعلي -->
+        <section id="quiz-screen" class="hidden space-y-5 fade-in">
+            <!-- شريط التقدم والمعلومات -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2">
+                        <span id="subject-pill" class="px-3 py-1 rounded-full text-white bg-amber-600">التاريخ</span>
+                        <span id="topic-pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">الموضوع</span>
+                    </div>
+                    <div class="text-slate-600">
+                        السؤال <span id="current-q-num" class="text-emerald-700 font-extrabold text-base">1</span> من <span class="font-bold">30</span>
+                    </div>
+                </div>
+                <!-- شريط التقدم البصري -->
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-emerald-500 to-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6">
+                <!-- نوع الوضعية -->
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span id="question-type-label" class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-1 rounded-lg border border-teal-200">
+                        وضعية المصطلحات والمفاهيم
+                    </span>
+                    <span class="text-xs text-slate-400 font-semibold">نقطة واحدة (01 ن)</span>
+                </div>
+
+                <!-- نص السؤال -->
+                <div>
+                    <h3 id="question-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+                        نص السؤال يظهر هنا...
+                    </h3>
+                    <p id="question-hint" class="hidden mt-2 text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/80"></p>
+                </div>
+
+                <!-- خيارات الإجابة -->
+                <div id="options-container" class="space-y-3">
+                    <!-- يتم توليد الخيارات برمجياً -->
+                </div>
+
+                <!-- تغذية راجعة فورية بعد الاختيار -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm leading-relaxed border">
+                    <!-- يظهر الشرح المبسط هنا -->
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <button id="prev-btn" onclick="prevQuestion()"
+                    class="px-5 py-3 rounded-xl font-bold text-slate-600 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    السؤال السابق
+                </button>
+
+                <button id="next-btn" onclick="nextQuestion()" disabled
+                    class="px-6 py-3 rounded-xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed shadow-md transition flex items-center gap-2">
+                    <span id="next-btn-text">السؤال التالي</span>
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. شاشة النتائج والتحليل التشخيصي -->
+        <section id="result-screen" class="hidden space-y-6 fade-in">
+            <!-- بطاقة النتيجة العامة -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 text-white p-6 sm:p-8 text-center">
+                    <p class="text-emerald-300 text-sm font-bold mb-1">بطاقة التقييم والتشخيص التربوي</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">نتيجة التلميذ(ة): <span id="res-student-name" class="text-amber-300"></span></h2>
+                    <p id="res-encouragement" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto"></p>
+
+                    <!-- الدوائر الإحصائية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mt-6">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                            <div class="text-xs text-slate-300 mb-1">العلامة الإجمالية</div>
+                            <div class="text-3xl font-extrabold text-white"><span id="total-score">0</span> <span class="text-base font-normal text-slate-300">/ 30</span></div>
+                            <div id="score-20" class="text-xs text-amber-300 font-bold mt-1">المعدل: 0 / 20</div>
+                        </div>
+                        <div class="bg-amber-500/20 backdrop-blur-sm rounded-2xl p-4 border border-amber-400/30">
+                            <div class="text-xs text-amber-200 mb-1">🏛️ مادة التاريخ</div>
+                            <div class="text-2xl font-extrabold text-amber-300"><span id="history-score">0</span> <span class="text-sm font-normal text-amber-100">/ 15</span></div>
+                        </div>
+                        <div class="bg-sky-500/20 backdrop-blur-sm rounded-2xl p-4 border border-sky-400/30">
+                            <div class="text-xs text-sky-200 mb-1">🌍 مادة الجغرافيا</div>
+                            <div class="text-2xl font-extrabold text-sky-300"><span id="geo-score">0</span> <span class="text-sm font-normal text-sky-100">/ 15</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التحليل الذكي والعناوين الواجب مراجعتها -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-rose-100 text-rose-700 p-2 rounded-xl text-lg">🎯</span>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">التحليل التشخيصي: العناوين التي يجب عليك مراجعتها</h3>
+                                <p class="text-xs text-slate-500">بناءً على إجاباتك، حددنا لك الدروس والمحاور حسب مستوى تمكّنك منها:</p>
+                            </div>
+                        </div>
+
+                        <!-- قائمة العناوين حسب الأداء -->
+                        <div id="analysis-cards" class="space-y-3 mt-4">
+                            <!-- يتم توليد بطاقات التحليل برمجياً -->
+                        </div>
+                    </div>
+
+                    <!-- ملخص نصي قابل للنسخ -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-slate-700">📋 تقرير المراجعة المختصر (للمشاركة مع الأستاذ أو الولي):</span>
+                            <button onclick="copyReport()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg font-bold transition">
+                                نسخ التقرير
+                            </button>
+                        </div>
+                        <textarea id="report-text" readonly rows="4" class="w-full bg-white text-xs sm:text-sm text-slate-700 p-3 rounded-xl border border-slate-200 outline-none resize-none"></textarea>
+                        <p id="copy-msg" class="hidden text-emerald-700 text-xs font-bold mt-1">✅ تم نسخ التقرير بنجاح!</p>
+                    </div>
+
+                    <!-- زر إعادة الاختبار ومراجعة الأخطاء -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="toggleReviewAnswers()"
+                            class="px-6 py-3 rounded-xl font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition">
+                            عرض تصحيح جميع الأسئلة
+                        </button>
+                        <button onclick="restartQuiz()"
+                            class="px-6 py-3 rounded-xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg transition">
+                            إعادة الاختبار من جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم مراجعة جميع الإجابات (مخفي افتراضياً) -->
+            <div id="review-section" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-4">
+                <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-3">📝 التصحيح النموذجي التفصيلي للأسئلة الـ 30</h3>
+                <div id="review-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs mt-auto">
+        منصة تعليمية تفاعلية للسنة الأولى متوسط • مصممة وفق منهاج التاريخ والجغرافيا للفصل الأول
+    </footer>
+
+    <script>
+        // قاعدة بيانات الأسئلة الـ 30 موزعة بدقة على محاور الملخصات ونماذج الاختبارات
+        const questionsData = [
+            // ================= مادة التاريخ (15 سؤالاً) =================
+            {
+                id: 1,
+                subject: "التاريخ",
+                topic: "الآثار وأنواعها",
+                type: "الوضعية الأولى: ضبط المصطلحات",
+                question: "ما المقصود بمصطلح «الآثار» في علم التاريخ؟",
+                options: [
+                    "هي كل الأشياء التي خلّفها الإنسان في الزمن الماضي وتعكس حضارته.",
+                    "هي الخطوط الوهمية التي تُرسم على الكرة الأرضية لتحديد الوقت.",
+                    "هي الفترة الممتدة من اكتشاف الكتابة إلى سقوط روما.",
+                    "هي دراسة حالة الطقس والمناخ في العصور القديمة فقط."
+                ],
+                correct: 0,
+                explanation: "الآثار هي كل المخلفات المادية والكتابية التي تركها الإنسان القديم وتساعدنا في فهم نمط معيشته وحضارته."
+            },
+            {
+                id: 2,
+                subject: "التاريخ",
+                topic: "فجر التاريخ والكتابة",
+                type: "الوضعية الأولى: ضبط المصطلحات",
+                question: "تُطلق تسمية «فجر التاريخ» على:",
+                options: [
+                    "الفترة التي سبقت ظهور الإنسان على وجه الأرض.",
+                    "المرحلة الانتقالية الفاصلة بين عصور ما قبل التاريخ والعصور التاريخية (حوالي 3200 ق.م).",
+                    "عصر اكتشاف النار والصيد في الكهوف والمغارات.",
+                    "الفترة التي ظهرت فيها الديناصورات واختفت."
+                ],
+                correct: 1,
+                explanation: "فجر التاريخ هو المرحلة الانتقالية التي شهدت ابتكار الكتابة (حوالي 3200 ق.م) ومهدت لدخول العصور التاريخية."
+            },
+            {
+                id: 3,
+                subject: "التاريخ",
+                topic: "الآثار وأنواعها",
+                type: "الوضعية الثانية: التصنيف والتمييز",
+                question: "صنّف «الأواني الفخارية والهياكل العظمية والمسكوكات» ضمن:",
+                options: [
+                    "الآثار الكتابية",
+                    "الآثار المادية / الصامتة",
+                    "الروايات الشفوية المعاصرة",
+                    "المظاهر التضاريسية"
+                ],
+                correct: 1,
+                explanation: "تصنَّف الآثار إلى نوعين: آثار مادية/صامتة (مثل الهياكل العظمية، الأواني الفخارية، المسكوكات، العمران) وآثار كتابية (مثل النقوش والمخطوطات)."
+            },
+            {
+                id: 4,
+                subject: "التاريخ",
+                topic: "خطوات دراسة الآثار",
+                type: "الوضعية الثانية: المنهجية والترتيب",
+                question: "ما هو التعريف الصحيح لمصطلح «التنقيب» الذي يقوم به علماء الآثار؟",
+                options: [
+                    "تحديد عمر الأثر والزمن الذي يعود إليه باستعمال كربون 14.",
+                    "البحث والحفر الدقيق عن الآثار على سطح الأرض أو في باطنها.",
+                    "رسم الخرائط الجغرافية لتحديد خطوط الطول ودوائر العرض.",
+                    "عرض التحف الأثرية في المتاحف الوطنية."
+                ],
+                correct: 1,
+                explanation: "التنقيب هو الخطوة الثالثة من خطوات دراسة الآثار، ويقصد به البحث والحفر المنظم لاستخراج المخلفات الأثرية."
+            },
+            {
+                id: 5,
+                subject: "التاريخ",
+                topic: "خطوات دراسة الآثار",
+                type: "الوضعية الثانية: المنهجية والترتيب",
+                question: "ما هو الترتيب الصحيح لخطوات دراسة الآثار التي يتبعها علماء الآثار؟",
+                options: [
+                    "التنقيب ← تحديد الموقع ← التصنيف والتأريخ ← مسح الموقع ← الدراسة والتحليل.",
+                    "تحديد موقع الآثار ← مسح الموقع الأثري ← التنقيب ← الدراسة والتحليل ← التصنيف والتأريخ.",
+                    "الدراسة والتحليل ← التنقيب ← تحديد الموقع ← التصنيف ← مسح الموقع.",
+                    "مسح الموقع ← التصنيف والتأريخ ← التنقيب ← تحديد الموقع ← الدراسة."
+                ],
+                correct: 1,
+                explanation: "الخطوات الخمس بالترتيب: 1- تحديد موقع الآثار، 2- مسح الموقع الأثري، 3- التنقيب، 4- الدراسة والتحليل، 5- تصنيف وتأريخ الآثار (التزمين)."
+            },
+            {
+                id: 6,
+                subject: "التاريخ",
+                topic: "وسائل قراءة الآثار وتأريخها",
+                type: "الوضعية الثانية: التصنيف والتمييز",
+                question: "يستعمل علماء الآثار «كربون 14» من أجل:",
+                options: [
+                    "الكشف عن الآثار المطمورة والمدفونة تحت الأرض بواسطة الصوت.",
+                    "معرفة عمر الهياكل العظمية والجلود والخشب (المواد العضوية).",
+                    "تحديد عمر الأشجار المعمرة فقط.",
+                    "تصوير ما بداخل الأجسام المغلقة بالإشعاع."
+                ],
+                correct: 1,
+                explanation: "يُستخدم كربون 14 المشع لمعرفة عمر المخلفات العضوية كالعظام والجلود والخشب."
+            },
+            {
+                id: 7,
+                subject: "التاريخ",
+                topic: "وسائل قراءة الآثار وتأريخها",
+                type: "الوضعية الثانية: التصنيف والتمييز",
+                question: "الوسيلة العلمية التي تُستعمل للكشف عن الآثار المطمورة (المدفونة) في باطن الأرض هي:",
+                options: [
+                    "حساب حلقات الأشجار",
+                    "الموجات الصوتية",
+                    "كربون 14",
+                    "المزولة الشمسية"
+                ],
+                correct: 1,
+                explanation: "الموجات الصوتية تكشف عن الآثار المطمورة، بينما الأشعة السينية تكشف ما بداخل الأجسام وعلى سطح الأرض."
+            },
+            {
+                id: 8,
+                subject: "التاريخ",
+                topic: "كرونولوجيا عصور ما قبل التاريخ",
+                type: "الوضعية الثانية: السلم الزمني",
+                question: "يمتد «العصر الحجري القديم» في السلم الزمني لعصور ما قبل التاريخ من:",
+                options: [
+                    "ظهور الإنسان (حوالي 2 مليون سنة ق.م) إلى 12000 ق.م.",
+                    "12000 ق.م إلى 8000 ق.م.",
+                    "8000 ق.م إلى 5000 ق.م.",
+                    "5000 ق.م إلى 3200 ق.م."
+                ],
+                correct: 0,
+                explanation: "العصر الحجري القديم هو أطول العصور ويمتد من ظهور الإنسان إلى غاية 12000 ق.م."
+            },
+            {
+                id: 9,
+                subject: "التاريخ",
+                topic: "كرونولوجيا عصور ما قبل التاريخ",
+                type: "الوضعية الثانية: السلم الزمني",
+                question: "ما هو الترتيب الزمني الصحيح لعصور ما قبل التاريخ من الأقدم إلى الأحدث؟",
+                options: [
+                    "العصر الحجري الحديث ← العصر الحجري الوسيط ← العصر الحجري القديم.",
+                    "العصر الحجري القديم ← العصر الحجري الأوسط (الوسيط) ← العصر الحجري الحديث ← العصر المعدني.",
+                    "العصر المعدني ← العصر الحجري الحديث ← العصر الحجري القديم.",
+                    "العصر الحجري الوسيط ← العصر الحجري القديم ← العصر الحجري الحديث."
+                ],
+                correct: 1,
+                explanation: "تتدرج عصور ما قبل التاريخ من العصر الحجري القديم، فالأوسط (12000–8000 ق.م)، فالحديث (8000–5000 ق.م)، ثم العصر المعدني حتى ابتكار الكتابة 3200 ق.م."
+            },
+            {
+                id: 10,
+                subject: "التاريخ",
+                topic: "نمط معيشة الإنسان القديم",
+                type: "الوضعية الثانية: صحيح أم خطأ",
+                question: "أجب بصحيح أو خطأ: «مارس الإنسان الزراعة واستقر قرب الأنهار في العصر الحجري القديم».",
+                options: [
+                    "صحيح",
+                    "خطأ (بل عاش متنقلاً معتمداً على الصيد وجمع القوت في العصر الحجري القديم)"
+                ],
+                correct: 1,
+                explanation: "في العصر الحجري القديم عاش الإنسان حياة التنقل والترحال وسكن الكهوف، أما الزراعة والاستقرار فارتبطا بالعصرين الأوسط والحديث."
+            },
+            {
+                id: 11,
+                subject: "التاريخ",
+                topic: "نمط معيشة الإنسان القديم",
+                type: "الوضعية الثالثة: التعليل والتفسير",
+                question: "لماذا سُمّيت المرحلة الأولى من حياة الإنسان في عصور ما قبل التاريخ بـ «مرحلة التنقل والترحال»؟",
+                options: [
+                    "بسبب بحثه المستمر عن الغذاء والماء (الصيد وجمع الثمار) وعدم استقراره في مكان واحد.",
+                    "بسبب ممارسته للتجارة الدولية بين القارات.",
+                    "بسبب بناء المدن الكبرى والقصور.",
+                    "بسبب ابتكاره للكتابة المسمارية والهيروغليفية."
+                ],
+                correct: 0,
+                explanation: "ارتبط تنقل الإنسان القديم ببحثه الدائم عن القوت عبر الصيد والالتقاط قبل أن يكتشف الزراعة ويستقر."
+            },
+            {
+                id: 12,
+                subject: "التاريخ",
+                topic: "نمط معيشة الإنسان القديم",
+                type: "الوضعية الثالثة: مظاهر التحول",
+                question: "أي من المظاهر التالية يميّز «مرحلة الاستقرار» (العصر الحجري الحديث) عن مرحلة التنقل؟",
+                options: [
+                    "السكن في الكهوف والمغارات واستعمال الحجارة غير المشذبة.",
+                    "ممارسة الزراعة، استئناس الحيوانات، بناء الأكواخ والقرى، وصقل الحجارة وصنع الفخار.",
+                    "الاعتماد الكلي على صيد الحيوانات المفترسة فقط.",
+                    "اختفاء الإنسان من المناطق القريبة من الأنهار."
+                ],
+                correct: 1,
+                explanation: "شهد العصر الحجري الحديث تحولاً جذرياً نحو الاستقرار: بناء الأكواخ والقرى، ممارسة الزراعة، تدجين الحيوانات، وصناعة الفخار والأدوات المصقولة."
+            },
+            {
+                id: 13,
+                subject: "التاريخ",
+                topic: "فجر التاريخ والكتابة",
+                type: "الوضعية الثالثة: التعليل والتفسير",
+                question: "ما هو السبب الرئيسي الذي دفع الإنسان القديم إلى ابتكار الكتابة حوالي سنة 3200 ق.م؟",
+                options: [
+                    "الرغبة في تدوين المحاصيل الزراعية والمعاملات التجارية والأحداث التاريخية.",
+                    "الرغبة في حساب دوائر العرض وخطوط الطول.",
+                    "الرغبة في رسم الحيوانات على جدران الكهوف لأول مرة.",
+                    "الهروب من المناطق الباردة نحو المناطق الحارة."
+                ],
+                correct: 0,
+                explanation: "بعد تطور نشاطات الإنسان الزراعية والتجارية والاجتماعية، احتاج إلى وسيلة لتسجيل ممتلكاته ومعاملاته وأحداثه فابتكر الكتابة."
+            },
+            {
+                id: 14,
+                subject: "التاريخ",
+                topic: "المواقع الأثرية",
+                type: "الوضعية الثانية: المعالم والمواقع",
+                question: "من أبرز المواقع الأثرية التي تعود إلى العصر الحجري القديم في الجزائر:",
+                options: [
+                    "عين حنش (سطيف)، تيغنيف (معسكر)، والطاسيلي.",
+                    "الأهرامات في مصر.",
+                    "سور الصين العظيم.",
+                    "مدينة تيمقاد الرومانية فقط."
+                ],
+                correct: 0,
+                explanation: "تزخر الجزائر بمواقع أثرية عريقة تعود للعصر الحجري القديم مثل عين حنش بسطيف، تيغنيف بمعسكر، بئر العاتر بتبسة، والطاسيلي."
+            },
+            {
+                id: 15,
+                subject: "التاريخ",
+                topic: "خطوات دراسة الآثار",
+                type: "الوضعية الإدماجية: التوظيف",
+                question: "تُعدّ دراسة الآثار مهمة للإنسان المعاصر لأنها تساعدنا على:",
+                options: [
+                    "معرفة نمط حياة الإنسان القديم وفهم ماضيه وتطور حضارته.",
+                    "تغيير فصول السنة الأربعة.",
+                    "إيقاف حركة الأرض حول نفسها.",
+                    "تحويل السهول إلى جبال مرتفعة."
+                ],
+                correct: 0,
+                explanation: "دراسة الآثار تكشف لنا أسرار الماضي ونمط معيشة الإنسان القديم وتطوره عبر العصور."
+            },
+
+            // ================= مادة الجغرافيا (15 سؤالاً) =================
+            {
+                id: 16,
+                subject: "الجغرافيا",
+                topic: "الأرض في الفضاء",
+                type: "الوضعية الأولى: معلومات أساسية",
+                question: "ما هي مرتبة كوكب الأرض من حيث البُعد عن الشمس في المجموعة الشمسية؟",
+                options: [
+                    "المرتبة الأولى",
+                    "المرتبة الثالثة (ويُقدّر عمرها بـ 4.5 مليار سنة)",
+                    "المرتبة الخامسة",
+                    "المرتبة الثامنة"
+                ],
+                correct: 1,
+                explanation: "تنتمي الأرض للمجموعة الشمسية وتحتل المرتبة الثالثة بُعداً عن الشمس بعد عطارد والزهرة."
+            },
+            {
+                id: 17,
+                subject: "الجغرافيا",
+                topic: "الأرض في الفضاء",
+                type: "الوضعية الثانية: الأدلة العلمية",
+                question: "أيّ مما يلي يُعدّ دليلاً علمياً على كروية الأرض؟",
+                options: [
+                    "تعاقب الليل والنهار، صور الأقمار الصناعية، ورحلة ماجلان حول العالم.",
+                    "وجود الجبال والسهول والهضاب.",
+                    "زراعة النخيل في الواحات.",
+                    "اختلاف أنواع التربة بين القارات."
+                ],
+                correct: 0,
+                explanation: "من أبرز أدلة كروية الأرض: صور الأقمار الصناعية، رحلة البحار ماجلان، وتعاقب الليل والنهار."
+            },
+            {
+                id: 18,
+                subject: "الجغرافيا",
+                topic: "الإحداثيات الجغرافية",
+                type: "الوضعية الأولى: ضبط المصطلحات",
+                question: "ما المقصود بمصطلح «الإحداثيات الجغرافية»؟",
+                options: [
+                    "هي شبكة من الخطوط الوهمية (خطوط الطول ودوائر العرض) تُرسم لتحديد المواقع وحساب الوقت والمناطق الحرارية.",
+                    "هي الأنهار والبحيرات الموجودة في القارات الخمس.",
+                    "هي الأواني الفخارية والنقوش الصخرية القديمة.",
+                    "هي الارتفاعات التي تفوق 1000 متر عن سطح البحر."
+                ],
+                correct: 0,
+                explanation: "الإحداثيات الجغرافية هي شبكة خطوط الطول ودوائر العرض التي تُستخدم لتحديد أي موقع بدقة على سطح الأرض."
+            },
+            {
+                id: 19,
+                subject: "الجغرافيا",
+                topic: "الإحداثيات الجغرافية",
+                type: "الوضعية الثانية: التصنيف والتمييز",
+                question: "كم يبلغ عدد «خطوط الطول» وما هو خطها الرئيسي؟",
+                options: [
+                    "عددها 180 خطاً، وخطها الرئيسي خط الاستواء (0°).",
+                    "عددها 360 خطاً، وخطها الرئيسي خط غرينتش (0°).",
+                    "عددها 90 خطاً، وخطها الرئيسي مدار السرطان.",
+                    "عددها 360 خطاً، وخطها الرئيسي الدائرة القطبية."
+                ],
+                correct: 1,
+                explanation: "خطوط الطول هي أنصاف دوائر وهمية عددها 360 خطاً، يقسمها خط غرينتش (0°) إلى 180 خطاً شرقاً و180 خطاً غرباً."
+            },
+            {
+                id: 20,
+                subject: "الجغرافيا",
+                topic: "الإحداثيات الجغرافية",
+                type: "الوضعية الثانية: التصنيف والتمييز",
+                question: "فيماذا تفيدنا «دوائر العرض» (وعددها 180 دائرة، خطها الرئيسي الاستواء)؟",
+                options: [
+                    "تفيد في تحديد المناطق الحرارية الكبرى وتحديد الأماكن على سطح الأرض.",
+                    "تفيد في حساب فروق التوقيت بين المدن فقط.",
+                    "تفيد في قياس عمق البحار والمحيطات.",
+                    "تفيد في معرفة عمر الهياكل العظمية."
+                ],
+                correct: 0,
+                explanation: "دوائر العرض متوازية أفقياً وعددها 180 دائرة، وتُستخدم أساساً في تحديد النطاقات والمناطق الحرارية والمواقع."
+            },
+            {
+                id: 21,
+                subject: "الجغرافيا",
+                topic: "حركات الأرض",
+                type: "الوضعية الثانية: الجدول المقارن",
+                question: "تُعرف دورة الأرض حول نفسها (محورها) خلال 24 ساعة بـ «الحركة المحورية»، وينتج عنها:",
+                options: [
+                    "تعاقب الفصول الأربعة.",
+                    "تعاقب الليل والنهار.",
+                    "ظهور العصور الحجرية.",
+                    "تشكّل الجبال البركانية."
+                ],
+                correct: 1,
+                explanation: "الحركة المحورية تستغرق 24 ساعة وينتج عنها تعاقب الليل والنهار، بينما الحركة الانتقالية تستغرق سنة كاملة وينتج عنها تعاقب الفصول الأربعة."
+            },
+            {
+                id: 22,
+                subject: "الجغرافيا",
+                topic: "حساب التوقيت",
+                type: "الوضعية الثالثة: مسألة حسابية",
+                question: "إذا كانت الساعة التاسعة صباحاً (09:00) في مدينة تقع على خط غرينتش (0°)، فكم تكون الساعة في مدينة تقع على خط طول 45° شرقاً؟",
+                hint: "تذكّر القاعدة: كل 15° تقابل ساعة واحدة (45 ÷ 15 = 3 ساعات)، وبما أن المدينة شرق غرينتش نضيف الفارق الزمني.",
+                options: [
+                    "السادسة صباحاً (06:00)",
+                    "الثانية عشرة ظهراً (12:00)",
+                    "الحادية عشرة صباحاً (11:00)",
+                    "الثالثة بعد الزوال (15:00)"
+                ],
+                correct: 1,
+                explanation: "مراحل الحساب: 1) فرق الخطوط = 45° - 0° = 45 خطاً. 2) فرق الزمن = 45 ÷ 15 = 3 ساعات. 3) بما أنها شرقاً نضيف: 09:00 + 3 ساعات = 12:00 ظهراً."
+            },
+            {
+                id: 23,
+                subject: "الجغرافيا",
+                topic: "حساب التوقيت",
+                type: "الوضعية الثالثة: مسألة حسابية",
+                question: "إذا كانت الساعة العاشرة صباحاً (10:00) في غرينتش (0°)، فكم تكون الساعة في مدينة تقع على خط طول 45° شرقاً؟",
+                options: [
+                    "الواحدة بعد الزوال (13:00)",
+                    "السابعة صباحاً (07:00)",
+                    "الثانية عشرة ظهراً (12:00)",
+                    "العاشرة ليلاً (22:00)"
+                ],
+                correct: 0,
+                explanation: "الفرق هو 3 ساعات (45 ÷ 15 = 3)، وبإضافة 3 ساعات إلى الساعة 10:00 صباحاً تصبح الساعة 13:00 (الواحدة بعد الزوال)."
+            },
+            {
+                id: 24,
+                subject: "الجغرافيا",
+                topic: "المظاهر التضاريسية الكبرى",
+                type: "الوضعية الأولى: ضبط المصطلحات",
+                question: "ما هو التعريف الجغرافي الصحيح لـ «الجبال»؟",
+                options: [
+                    "مساحات واسعة من الأراضي المنبسطة يقل ارتفاعها عن 500 متر.",
+                    "كتل صخرية مرتفعة عن سطح الأرض بما يزيد عن 1000 متر، تتميز بقممها العالية ومنحدراتها الشديدة.",
+                    "أراضٍ مرتفعة مستوية السطح يتراوح ارتفاعها بين 500 و900 متر.",
+                    "منخفضات طبيعية تجري فيها المياه العذبة."
+                ],
+                correct: 1,
+                explanation: "الجبال تفوق 1000 متر وتتميز بقممها العالية (مثل جبال الهيمالايا وجبال الهقار في الجزائر)."
+            },
+            {
+                id: 25,
+                subject: "الجغرافيا",
+                topic: "المظاهر التضاريسية الكبرى",
+                type: "الوضعية الثانية: التصنيف والارتفاعات",
+                question: "أي من الأمثلة التالية يمثل «السهول» (أراضٍ منبسطة يقل ارتفاعها عن 500 م وتصلح للزراعة)؟",
+                options: [
+                    "سهول سيبيريا وسهل متيجة.",
+                    "هضبة التبت وهضبة تادمايت.",
+                    "قمة إفرست وجبال الأطلس.",
+                    "الصحراء الكبرى."
+                ],
+                correct: 0,
+                explanation: "السهول تقل عن 500م مثل سهول سيبيريا ومتيجة، بينما التبت وتادمايت هضاب (500–900م)."
+            },
+            {
+                id: 26,
+                subject: "الجغرافيا",
+                topic: "المناطق الحرارية الكبرى",
+                type: "الوضعية الإدماجية: قراءة الشكل",
+                question: "تنحصر «المنطقة الحارة» على سطح الكرة الأرضية بين:",
+                options: [
+                    "مدار السرطان (23.5° شمالاً) ومدار الجدي (23.5° جنوباً) مروراً بخط الاستواء (0°).",
+                    "مدار السرطان (23.5° شمالاً) والدائرة القطبية الشمالية (66.5° شمالاً).",
+                    "الدائرة القطبية (66.5°) والقطب (90°) شمالاً وجنوباً.",
+                    "خط غرينتش وخط التاريخ الدولي."
+                ],
+                correct: 0,
+                explanation: "المنطقة الحارة تقع حول خط الاستواء بين مداري السرطان (23.5° شمالاً) والجدي (23.5° جنوباً)."
+            },
+            {
+                id: 27,
+                subject: "الجغرافيا",
+                topic: "المناطق الحرارية الكبرى",
+                type: "الوضعية الإدماجية: قراءة الشكل",
+                question: "تقع «الدائرة القطبية الشمالية» و«الدائرة القطبية الجنوبية» عند دائرة عرض:",
+                options: [
+                    "0°",
+                    "23.5° شمالاً وجنوباً",
+                    "66.5° شمالاً وجنوباً",
+                    "90° شمالاً وجنوباً"
+                ],
+                correct: 2,
+                explanation: "الدوائر الرئيسية بالترتيب من خط الاستواء: 0° الاستواء، 23.5° المداران (السرطان والجدي)، 66.5° الدائرتان القطبيتان، و90° القطبان."
+            },
+            {
+                id: 28,
+                subject: "الجغرافيا",
+                topic: "تأقلم الإنسان مع البيئات الجغرافية",
+                type: "الوضعية الثانية: الربط بسهم",
+                question: "ترتبط «تربية حيوان الرنة» وصيد الأسماك واستغلال غابات التايغا بـ:",
+                options: [
+                    "البيئة الحارة",
+                    "البيئة المعتدلة",
+                    "البيئة الباردة",
+                    "البيئة الصحراوية الجافة"
+                ],
+                correct: 2,
+                explanation: "يتأقلم الإنسان في البيئة الباردة بتربية حيوانات تتحمل البرد مثل الرنة، وارتداء ملابس ثقيلة، وبناء مساكن معزولة حرارياً."
+            },
+            {
+                id: 29,
+                subject: "الجغرافيا",
+                topic: "تأقلم الإنسان مع البيئات الجغرافية",
+                type: "الوضعية الثانية: الربط بسهم",
+                question: "تتميز «البيئة المعتدلة» (مثل مناخ البحر الأبيض المتوسط) بـ:",
+                options: [
+                    "زراعة الكروم والزيتون والحمضيات والحبوب، وظاهرة الفصول الأربعة.",
+                    "زراعة النخيل في الواحات وتربية الإبل فقط.",
+                    "البرودة الشديدة طوال السنة وغياب الغطاء النباتي تماماً.",
+                    "ارتفاع الحرارة الشديد وتبخر المياه باستمرار."
+                ],
+                correct: 0,
+                explanation: "تشتهر البيئة المعتدلة بوضوح الفصول الأربعة وتنوع المحاصيل كالحبوب والكروم والزيتون والحمضيات."
+            },
+            {
+                id: 30,
+                subject: "الجغرافيا",
+                topic: "تأقلم الإنسان مع البيئات الجغرافية",
+                type: "الوضعية الثانية: الربط بسهم",
+                question: "من أساليب تأقلم الإنسان في «البيئة الحارة» (الصحراوية والمدارية):",
+                options: [
+                    "زراعة النخيل في الواحات وتربية الإبل، وارتداء ملابس خفيفة فاتحة اللون.",
+                    "تربية حيوان الرنة وصيد الفقمات.",
+                    "زراعة البطاطا والشعير المقاوم للثلوج.",
+                    "بناء بيوت خشبية مائلة الأسقف لتصريف الثلوج الكثيفة."
+                ],
+                correct: 0,
+                explanation: "في البيئة الحارة يعتمد الإنسان على الواحات لزراعة النخيل، ويربي الإبل، ويرتدي ملابس فضفاضة فاتحة تعكس أشعة الشمس."
+            }
+        ];
+
+        // متغيرات الحالة
+        let studentName = "";
+        let currentIndex = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+
+        // عناصر الواجهة
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const headerBadge = document.getElementById("header-badge");
+
+        // بدء الاختبار
+        function startQuiz() {
+            const input = document.getElementById("student-name").value.trim();
+            const errorEl = document.getElementById("name-error");
+            if (!input) {
+                errorEl.classList.remove("hidden");
+                return;
+            }
+            errorEl.classList.add("hidden");
+            studentName = input;
+
+            document.getElementById("display-student-name").textContent = studentName;
+            headerBadge.classList.remove("hidden");
+
+            welcomeScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            renderQuestion();
+        }
+
+        // عرض السؤال الحالي
+        function renderQuestion() {
+            const q = questionsData[currentIndex];
+            const total = questionsData.length;
+
+            // تحديث العداد وشريط التقدم
+            document.getElementById("current-q-num").textContent = currentIndex + 1;
+            const percent = ((currentIndex + 1) / total) * 100;
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+
+            // تحديث شارة المادة والموضوع
+            const subjectPill = document.getElementById("subject-pill");
+            subjectPill.textContent = `مادة ${q.subject}`;
+            subjectPill.className = q.subject === "التاريخ"
+                ? "px-3 py-1 rounded-full text-white bg-amber-600 shadow-sm"
+                : "px-3 py-1 rounded-full text-white bg-sky-600 shadow-sm";
+
+            document.getElementById("topic-pill").textContent = q.topic;
+            document.getElementById("question-type-label").textContent = q.type;
+            document.getElementById("question-text").textContent = `${currentIndex + 1}. ${q.question}`;
+
+            // عرض التلميح إن وجد
+            const hintEl = document.getElementById("question-hint");
+            if (q.hint) {
+                hintEl.textContent = `💡 تلميح: ${q.hint}`;
+                hintEl.classList.remove("hidden");
+            } else {
+                hintEl.classList.add("hidden");
+            }
+
+            // بناء أزرار الخيارات
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const letters = ["أ", "ب", "ج", "د"];
+            const chosen = userAnswers[currentIndex];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                let baseClass = "w-full text-right p-4 rounded-2xl border-2 transition flex items-start gap-3 font-semibold text-sm sm:text-base ";
+
+                if (chosen === null) {
+                    baseClass += "border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 text-slate-800 cursor-pointer";
+                } else {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        baseClass += "border-emerald-600 bg-emerald-50 text-emerald-900";
+                    } else if (idx === chosen && chosen !== q.correct) {
+                        baseClass += "border-rose-500 bg-rose-50 text-rose-900";
+                    } else {
+                        baseClass += "border-slate-200 bg-slate-50/60 text-slate-400";
+                    }
+                }
+
+                btn.className = baseClass;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+                        chosen !== null && idx === q.correct
+                            ? "bg-emerald-600 text-white"
+                            : chosen !== null && idx === chosen
+                            ? "bg-rose-600 text-white"
+                            : "bg-slate-200 text-slate-700"
+                    }">${letters[idx]}</span>
+                    <span class="leading-relaxed">${opt}</span>
+                `;
+
+                if (chosen === null) {
+                    btn.onclick = () => selectOption(idx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // عرض التغذية الراجعة إذا أجاب التلميذ
+            const feedbackBox = document.getElementById("feedback-box");
+            if (chosen !== null) {
+                const isRight = chosen === q.correct;
+                feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+                if (isRight) {
+                    feedbackBox.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+                    feedbackBox.innerHTML = `<strong>✅ إجابة صحيحة! أحسنت.</strong><br><span class="text-xs sm:text-sm">${q.explanation}</span>`;
+                } else {
+                    feedbackBox.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+                    feedbackBox.innerHTML = `<strong>❌ إجابة غير صحيحة.</strong><br><span class="text-xs sm:text-sm">${q.explanation}</span>`;
+                }
+            } else {
+                feedbackBox.classList.add("hidden");
+            }
+
+            // تحديث حالة أزرار التنقل
+            document.getElementById("prev-btn").disabled = currentIndex === 0;
+            const nextBtn = document.getElementById("next-btn");
+            nextBtn.disabled = chosen === null;
+            document.getElementById("next-btn-text").textContent = currentIndex === total - 1 ? "إنهاء وعرض التحليل" : "السؤال التالي";
+        }
+
+        // اختيار إجابة
+        function selectOption(optionIndex) {
+            userAnswers[currentIndex] = optionIndex;
+            renderQuestion();
+        }
+
+        // السؤال التالي أو إنهاء الاختبار
+        function nextQuestion() {
+            if (currentIndex < questionsData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // السؤال السابق
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        // حساب وعرض النتائج والتحليل التشخيصي
+        function showResults() {
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+
+            let totalScore = 0;
+            let historyScore = 0;
+            let geoScore = 0;
+
+            // تجميع الأداء حسب كل عنوان درس (Topic)
+            const topicStats = {};
+
+            questionsData.forEach((q, idx) => {
+                const key = `${q.subject} | ${q.topic}`;
+                if (!topicStats[key]) {
+                    topicStats[key] = { subject: q.subject, topic: q.topic, total: 0, correct: 0 };
+                }
+                topicStats[key].total++;
+
+                if (userAnswers[idx] === q.correct) {
+                    totalScore++;
+                    topicStats[key].correct++;
+                    if (q.subject === "التاريخ") historyScore++;
+                    else geoScore++;
+                }
+            });
+
+            // تعبئة البيانات الأساسية
+            document.getElementById("res-student-name").textContent = studentName;
+            document.getElementById("total-score").textContent = totalScore;
+            document.getElementById("history-score").textContent = historyScore;
+            document.getElementById("geo-score").textContent = geoScore;
+            const score20 = ((totalScore / 30) * 20).toFixed(2);
+            document.getElementById("score-20").textContent = `المعدل التقديري: ${score20} / 20`;
+
+            // رسالة تشجيعية حسب العلامة
+            const encEl = document.getElementById("res-encouragement");
+            if (totalScore >= 25) {
+                encEl.textContent = "ممتاز جداً! حفظك وفهمك لدروس الفصل الأول رائع، واصل بهذا التفوق.";
+            } else if (totalScore >= 18) {
+                encEl.textContent = "نتيجة جيدة! لديك رصيد معرفي محترم، راجع فقط العناوين المحددة بالأسفل لتصل إلى العلامة الكاملة.";
+            } else {
+                encEl.textContent = "بداية طيبة، لكنك بحاجة إلى تركيز أكبر في الحفظ والمراجعة. اتبع خطة المراجعة المقترحة بالأسفل.";
+            }
+
+            // بناء بطاقات التحليل التشخيصي للعناوين
+            const analysisContainer = document.getElementById("analysis-cards");
+            analysisContainer.innerHTML = "";
+
+            const topicsToReview = [];
+            const topicsMastered = [];
+
+            Object.values(topicStats).forEach(stat => {
+                const ratio = stat.correct / stat.total;
+                if (ratio < 1) {
+                    topicsToReview.push(stat);
+                } else {
+                    topicsMastered.push(stat);
+                }
+            });
+
+            // ترتيب العناوين من الأضعف إلى الأعلى أولوية
+            topicsToReview.sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+
+            if (topicsToReview.length === 0) {
+                analysisContainer.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-emerald-900 font-bold text-sm">
+                        🌟 تهانينا! لقد أتقنت جميع المحاور والعناوين بنسبة 100% ولا يوجد أي عنوان متعثر.
+                    </div>
+                `;
+            } else {
+                topicsToReview.forEach(stat => {
+                    const isUrgent = (stat.correct / stat.total) < 0.5;
+                    const card = document.createElement("div");
+                    card.className = isUrgent
+                        ? "bg-rose-50/80 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2"
+                        : "bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2";
+
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">${isUrgent ? "🔴" : "🟠"}</span>
+                            <div>
+                                <div class="text-xs font-bold ${stat.subject === 'التاريخ' ? 'text-amber-700' : 'text-sky-700'}">مادة ${stat.subject}</div>
+                                <div class="font-extrabold text-slate-900 text-sm sm:text-base">عنوان الدرس للمراجعة: ${stat.topic}</div>
+                            </div>
+                        </div>
+                        <div class="text-xs font-extrabold px-3 py-1.5 rounded-xl ${isUrgent ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'}">
+                            ${isUrgent ? "أولوية قصوى للمراجعة" : "يحتاج تثبيتاً"} (${stat.correct}/${stat.total})
+                        </div>
+                    `;
+                    analysisContainer.appendChild(card);
+                });
+            }
+
+            if (topicsMastered.length > 0) {
+                const masteredNames = topicsMastered.map(t => `${t.topic} (${t.subject})`).join(" • ");
+                const okCard = document.createElement("div");
+                okCard.className = "bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm text-emerald-900";
+                okCard.innerHTML = `<strong>🟢 عناوين متقنة بالكامل:</strong> ${masteredNames}`;
+                analysisContainer.appendChild(okCard);
+            }
+
+            // إعداد التقرير النصي للنسخ
+            const reviewListText = topicsToReview.length > 0
+                ? topicsToReview.map(t => `- [${t.subject}] ${t.topic} (${t.correct}/${t.total})`).join("\n")
+                : "لا يوجد (تم إتقان جميع العناوين بنجاح).";
+
+            document.getElementById("report-text").value =
+                `نتيجة اختبار التاريخ والجغرافيا (1 متوسط) - التلميذ(ة): ${studentName}\n` +
+                `العلامة الإجمالية: ${totalScore}/30 (المعدل: ${score20}/20) | التاريخ: ${historyScore}/15 | الجغرافيا: ${geoScore}/15\n` +
+                `العناوين التي يجب مراجعتها:\n${reviewListText}`;
+
+            // تجهيز قائمة التصحيح التفصيلي
+            buildReviewList();
+        }
+
+        // بناء قائمة التصحيح الشامل لجميع الأسئلة
+        function buildReviewList() {
+            const list = document.getElementById("review-list");
+            list.innerHTML = "";
+            questionsData.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const isCorrect = userChoice === q.correct;
+                const item = document.createElement("div");
+                item.className = `p-4 rounded-2xl border ${isCorrect ? "bg-emerald-50/40 border-emerald-200" : "bg-rose-50/40 border-rose-200"}`;
+                item.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold mb-1">
+                        <span class="text-slate-500">${q.subject} • ${q.topic}</span>
+                        <span class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${isCorrect ? "✅ صحيح (1 ن)" : "❌ خطأ (0 ن)"}</span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm mb-2">${idx + 1}. ${q.question}</p>
+                    <p class="text-xs text-slate-700"><strong>إجابتك:</strong> ${userChoice !== null ? q.options[userChoice] : "لم تُجب"}</p>
+                    ${!isCorrect ? `<p class="text-xs text-emerald-800 mt-1"><strong>الإجابة الصحيحة:</strong> ${q.options[q.correct]}</p>` : ""}
+                    <p class="text-xs text-slate-500 mt-1.5 bg-white p-2 rounded-lg border border-slate-100">💡 ${q.explanation}</p>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // إظهار أو إخفاء قسم التصحيح التفصيلي
+        function toggleReviewAnswers() {
+            const sec = document.getElementById("review-section");
+            sec.classList.toggle("hidden");
+            if (!sec.classList.contains("hidden")) {
+                sec.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        // نسخ التقرير إلى الحافظة
+        function copyReport() {
+            const textarea = document.getElementById("report-text");
+            textarea.select();
+            document.execCommand("copy");
+            const msg = document.getElementById("copy-msg");
+            msg.classList.remove("hidden");
+            setTimeout(() => msg.classList.add("hidden"), 3000);
+        }
+
+        // إعادة الاختبار
+        function restartQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            document.getElementById("review-section").classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
+```
